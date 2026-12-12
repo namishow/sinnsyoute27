@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：経済の発展と戦国大名</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #312e81 45%, #b45309 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-coins"></i> 高校日本史探究 プリントNo.27 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>経済の発展と戦国大名 マスタークイズ</span>
+        </h1>
+        <p class="text-amber-100 text-xs md:text-sm mt-1">農業・手工業・商業・座・貨幣・都市と町衆〜下剋上・戦国大名の分国支配と分国法まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-amber-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-store"></i><i class="fa-solid fa-chess-rook"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">経済の発展と戦国大名 全20問クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.27の全範囲を網羅した4択小テストです。<br>
+                三毛作（老松堂日本行録）・特産品・六斎市・問屋・座（本所と座）・撰銭令・都市（門前町・寺内町・港町・城下町・自治都市）から、戦国大名の出自・分国支配（寄親寄子制・指出検地・貫高制・灰吹法・楽市楽座）・分国法まで徹底出題！
+            </p>
+
+            <div class="bg-amber-50/90 rounded-2xl p-4 mb-6 text-left border border-amber-200">
+                <h3 class="font-bold text-amber-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-amber-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント27要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-800 to-amber-700 hover:from-indigo-700 hover:to-amber-600 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-amber-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-amber-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-amber-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-amber-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-amber-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-amber-800 tracking-wider uppercase">経済の発展と戦国大名 (No.27)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-amber-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-amber-50/90 rounded-2xl p-5 mb-5 border border-amber-200">
+                <div class="text-xs text-amber-800 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-amber-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-amber-800">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-amber-900">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-amber-800 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント27要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-amber-100/80 text-xs">
+        高校日本史探究 授業プリントNo.27「経済の発展と戦国大名」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-amber-700"></i> 経済の発展と戦国大名（No.27）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント27の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🌾 1. 農業・製塩・手工業の発展</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>農業</b>：二毛作が東国へ普及し、畿内では<b>三毛作</b>（米・麦・そば：朝鮮使節・宋希璟の『<b>老松堂日本行録</b>』に記録）が始まる。品種改良（早稲・中稲・晩稲、多収穫の<b>大唐米</b>）、竜骨車・水車、刈敷、原料作物。</li>
+                        <li><b>製塩</b>：従来の自然浜（揚浜）に加え、潮の干満を利用する（古式）<b>入浜塩田</b>が発達。</li>
+                        <li><b>手工業</b>：高級絹織物（京都西陣・堺・博多・山口）、麻（越後・越中・信濃）、刀剣（備前）、鍬（出雲）、鍋・釜（能登・筑前）、製紙（美濃紙・播磨杉原紙・越前鳥子紙・土佐讃岐檀紙）、陶器（尾張・美濃）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">🏪 2. 商業・座・貨幣・交通・都市と町衆</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>商業・座</b>：<b>六斎市</b>（月6回）、常設小売店（<b>見世棚</b>）、専門市場（京都淀の魚市、三条・七条の米市）、卸売・商人宿（<b>問屋</b>）、行商人（<b>大原女</b>＝炭・薪、<b>桂女</b>＝鮎などの川魚）。<b>大山崎の油座</b>（本所：石清水八幡宮）、灯炉供御人（蔵人所）、麹座（北野社）、綿座（祇園社）。</li>
+                        <li><b>貨幣・金融・交通</b>：<b>明銭</b>（洪武通宝・永楽通宝・宣徳通宝）の流入と悪銭・私鋳銭の増加→<b>撰銭</b>と<b>撰銭令</b>。金融（土倉・酒屋・<b>頼母子講・無尽</b>）。陸上運輸（大津・坂本の<b>馬借・車借</b>）。</li>
+                        <li><b>都市の類型</b>：門前町（宇治・山田・坂本・長野）、寺内町（吉崎・石山・今井・富田林）、港町、城下町（小田原・春日山・府内・山口・府中）、自治都市（堺の<b>会合衆</b>、博多の<b>年行司</b>、京都の<b>町衆・月行司</b>による祇園祭復興）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-rose-50 rounded-xl border border-rose-200">
+                    <span class="font-bold text-rose-900 block mb-1">⚔️ 3. 下剋上と戦国大名の分国支配</span>
+                    <ul class="list-disc list-inside space-y-1 text-rose-950">
+                        <li><b>下剋上・出自</b>：<b>明応の政変（1493）</b>（細川政元が足利義澄を擁立）。守護大名出身（武田・今川・大内・島津）、守護代・家臣出身（上杉・朝倉・織田）、国人その他出身（北条・徳川・斎藤・長宗我部・毛利）。</li>
+                        <li><b>分国支配</b>：家臣団の城下町集住と<b>寄親・寄子制</b>、<b>灰吹法</b>による鉱山開発（大森〔石見〕銀山、佐渡・甲斐黒川・駿河金山、生野銀山）、<b>信玄堤</b>・甲州金、<b>楽市・楽座</b>、宿駅・伝馬の制、<b>指出検地</b>と<b>検地帳</b>、<b>貫高制</b>。</li>
+                        <li><b>おもな分国法</b>：『塵芥集』（伊達稙宗）、『結城氏新法度』、『甲州法度之次第』（武田信玄）、『早雲寺殿廿一箇条』（北条早雲：家訓）、『今川仮名目録』（今川氏親）、『六角氏式目』、『朝倉孝景条々』、『新加制式』（三好氏）、『長宗我部氏掟書』（元親）、『相良氏法度』。単独相続・<b>喧嘩両成敗</b>などを規定。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-amber-800';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.27)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 農業・製塩の発展 (No.27)",
+                question: "室町時代の農業・製塩業の発展に関する説明として、誤っているものはどれか？",
+                correctAnswer: "朝鮮使節・宋希璟が著した『老松堂日本行録』には、東国で米・麦・大豆の三毛作が広く普及している様子が記されている。",
+                dummyAnswers: [
+                    "二毛作が東国にも普及するとともに、畿内では水田の裏作に麦とそばを栽培する三毛作も始まった。",
+                    "早稲・中稲・晩稲といった稲の品種改良が進み、干ばつや虫害に強い多収穫米である大唐米（赤米）も導入された。",
+                    "製塩業では、従来の自然浜（揚浜）に加えて、潮の干満を利用する（古式）入浜塩田が瀬戸内海沿岸などで発達した。"
+                ],
+                explanation: "1420年に来日した朝鮮使節・宋希璟（そうきけい）の旅行記『老松堂日本行録』に記されているのは、「畿内（摂津国など）」で行われていた米・麦・そばの三毛作です。また竜骨車・水車の普及や刈敷・原料作物（繊維原料・荏胡麻など）の増加も重要です。"
+            },
+            {
+                category: "2. 室町時代の手工業・特産品 (No.27)",
+                question: "室町時代における手工業の特産品と産地の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "高級絹織物：越後・越中・信濃",
+                dummyAnswers: [
+                    "高級絹織物：京都の西陣・堺・博多・山口",
+                    "鍛冶・鋳物師：刀剣（備前）・鍬（出雲）・鍋や釜（能登・筑前）",
+                    "製紙業：美濃（美濃紙）・播磨（杉原紙）・越前（鳥子紙）・土佐や讃岐（檀紙）"
+                ],
+                explanation: "越後・越中・信濃は「麻織物（越後上布など）」の産地です。高級絹織物の産地は京都の西陣・堺・博多・山口（普通品の絹織物は加賀・越前・美濃・尾張・丹後）です。"
+            },
+            {
+                category: "3. 商業の発達と行商人 (No.27)",
+                question: "応仁の乱後における商業の発達に関する説明として、誤っているものはどれか？",
+                correctAnswer: "大原女（おはらめ）は桂川でとれた鮎などの川魚を京都で売り歩き、桂女（かつらめ）は炭や薪を売り歩いた。",
+                dummyAnswers: [
+                    "定期市は鎌倉時代の三斎市（月3回）から、室町時代には月6回開かれる六斎市へと発展・増加した。",
+                    "都市には常設の小売店である見世棚（店棚）が増加し、京都淀の魚市や京都三条・七条の米市などの専門市場も成立した。",
+                    "中世の運送業者であった問丸から発達した問屋は、商品の卸売や遠隔地商人の宿泊施設（商人宿）の経営を行った。"
+                ],
+                explanation: "大原女と桂女が逆です！京都北郊の大原から炭や薪を頭上に載せて売り歩いたのが「大原女（おはらめ）」、西郊の桂から鮎などの川魚や飴を売り歩いたのが「桂女（かつらめ）」です。"
+            },
+            {
+                category: "4. 座の特権と代表的な座 (No.27)",
+                question: "商工業者が結成した特権的同業組合である「座」について、座の種類と本所（保護者）の組み合わせとして誤っているものはどれか？",
+                correctAnswer: "大山崎の油座（離宮八幡宮油神人） ― 本所：北野社",
+                dummyAnswers: [
+                    "大山崎の油座（離宮八幡宮油神人） ― 本所：石清水八幡宮",
+                    "灯炉供御人（鋳物師） ― 本所：蔵人所",
+                    "綿座神人 ― 本所：祇園社（麹座神人の本所は北野社）"
+                ],
+                explanation: "大山崎の油座（離宮八幡宮の油神人）の本所は「石清水八幡宮」です。座衆は本所に座役（税・奉仕）を納める代わりに、仕入・販売の独占権や関銭・津料免除などの特権を与えられました。"
+            },
+            {
+                category: "5. 貨幣の流通・撰銭令と金融 (No.27)",
+                question: "室町時代の貨幣流通と金融に関する説明として、誤っているものはどれか？",
+                correctAnswer: "幕府は良質な明銭の流通を禁止し、国内で鋳造された私鋳銭のみを使用するよう撰銭令を発布した。",
+                dummyAnswers: [
+                    "日明貿易などを通じて洪武通宝・永楽通宝・宣徳通宝などの明銭が大量に流入し、年貢の銭納化（代銭納）や商品流通を支えた。",
+                    "明銭のほかに磨耗・破損した悪銭や国内の私鋳銭が増加したため、取引で悪銭を嫌う「撰銭（えりぜに）」が起こり、幕府や戦国大名は撰銭令を出して流通の円滑化を図った。",
+                    "高利貸の土倉・酒屋が発達したほか、庶民や農民の相互扶助的な金融組織である頼母子講（たのもしこう）・無尽（むじん）も普及した。"
+                ],
+                explanation: "撰銭令は明銭を禁止したのではなく、悪銭を嫌って取引が停滞するのを防ぐため、良銭（精銭）と悪銭の混入比率や交換比率を定めて一定の割合で悪銭も通用させるよう命じた法令です。"
+            },
+            {
+                category: "6. 交通網の発達 (No.27)",
+                question: "室町時代の海上・陸上運輸と関所に関する説明として、正しいものはどれか？",
+                correctAnswer: "大津や坂本では馬や車を使って物資を運ぶ馬借・車借が発達し、寺社・公家・幕府は京都周辺や淀川流域・伊勢街道などに関所を設けて関銭・津料を徴収した。",
+                dummyAnswers: [
+                    "海上運輸では瀬戸内海の航路のみが利用され、琵琶湖や北陸（日本海）の航路はまったく使われなかった。",
+                    "馬借とは港で船舶の入港税（津料）を徴収する幕府の役人のことで、車借とは京都の質屋のことである。",
+                    "室町幕府は商業発展のために全国の関所をすべて撤廃したため、関銭や津料は室町時代には消滅した。"
+                ],
+                explanation: "陸上運輸では大津・坂本などの交通の要地で馬借・車借が活躍し、海上運輸では瀬戸内海・琵琶湖・北陸の航路で廻船が往来しました。また寺社・公家・幕府は財源確保のために関所を乱設し、関銭・津料を徴収しました。"
+            },
+            {
+                category: "7. 都市の類型と代表例 (No.27)",
+                question: "室町〜戦国時代に発達した都市の類型と代表例の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "寺内町：宇治・山田（伊勢神宮）・長野（善光寺）",
+                dummyAnswers: [
+                    "門前町：宇治・山田（伊勢神宮）・坂本（延暦寺）・長野（善光寺）",
+                    "寺内町：吉崎（越前）・石山（摂津）・今井（大和）・富田林（河内）",
+                    "城下町：小田原（北条氏）・春日山（上杉氏）・府内（大友氏）・山口（大内氏）・府中（今川氏）"
+                ],
+                explanation: "宇治・山田や長野（善光寺）は有名寺社の門前に発達した「門前町」です。「寺内町」は浄土真宗（一向宗）の道場や寺院（御坊）を中心に防御施設を備えて発達した町で、吉崎・石山・今井・富田林などが代表例です。"
+            },
+            {
+                category: "8. 自治都市と町衆の活動 (No.27)",
+                question: "都市の商工業者である「町衆（まちしゅう）」による都市の自治に関する説明として、誤っているものはどれか？",
+                correctAnswer: "堺では豪商からなる「年行司」が市政を運営し、博多では「会合衆」が都市の自治を担った。",
+                dummyAnswers: [
+                    "日明貿易や南蛮貿易で栄えた堺では、納屋衆などの有力商人からなる「会合衆（えごうしゅう）」が都市を自治的に運営した。",
+                    "貿易港として栄えた博多では、有力商人から選ばれる「年行司（ねんぎょうじ）」が都市の運営にあたった。",
+                    "京都では町組を結成した町衆が月行司を中心に自治を行い、応仁の乱で中断していた祇園祭を復興させた。"
+                ],
+                explanation: "堺と博多の自治組織が逆です！堺の自治を担った豪商合議機関は「会合衆（えごうしゅう）」、博多の自治を担ったのは「年行司（ねんぎょうじ）」です。"
+            },
+            {
+                category: "9. 明応の政変と下剋上の風潮 (No.27)",
+                question: "1493年に起こり、将軍の廃立が行われた「下剋上」の象徴的事件である「明応の政変」に関する説明として、正しいものはどれか？",
+                correctAnswer: "管領・細川政元が10代将軍・足利義材（義稙）を追放し、新たに足利義澄を11代将軍に擁立した事件。",
+                dummyAnswers: [
+                    "三好長慶の重臣・松永久秀が13代将軍・足利義輝を二条御所に襲撃して自刃に追い込んだ事件。",
+                    "大内義隆の家臣・陶晴賢が主君を倒したのち、安芸の国人・毛利元就によって厳島の戦いで滅ぼされた事件。",
+                    "今川氏の客人であった北条早雲が伊豆の堀越公方を倒し、相模の小田原城を奪取した事件。"
+                ],
+                explanation: "1493年の「明応の政変」では、管領・細川政元が河内に出陣中の10代将軍・足利義材（のちの義稙）を廃位して追放し、足利義澄を11代将軍に擁立しました。これにより将軍の権威は完全に失墜し、戦国時代（下剋上の時代）が本格化します。"
+            },
+            {
+                category: "10. 戦国大名の出自の分類 (No.27)",
+                question: "戦国大名はその出自によって「守護大名出身」「守護代・有力家臣出身」「国人その他出身」に分類される。次のうち、出自の組み合わせが誤っているものはどれか？",
+                correctAnswer: "守護大名出身：北条氏・毛利氏・長宗我部氏",
+                dummyAnswers: [
+                    "守護大名出身：武田氏・今川氏・大内氏・島津氏",
+                    "守護代・有力家臣出身：上杉氏（長尾氏）・朝倉氏・織田氏",
+                    "国人その他出身：北条氏・徳川氏・斎藤氏・長宗我部氏・毛利氏"
+                ],
+                explanation: "武田氏（甲斐守護）・今川氏（駿河守護）・大内氏（周防守護）・島津氏（薩摩守護）は「守護大名出身」です。一方、北条氏（素浪人・幕府奉公衆出身）・徳川氏（松平氏）・斎藤氏・長宗我部氏・毛利氏（安芸の国人出身）は「国人その他出身」に分類されます。"
+            },
+            {
+                category: "11. 東国・東海の戦国大名 (No.27)",
+                question: "東国・東海地方の戦国大名に関する説明として、誤っているものはどれか？",
+                correctAnswer: "北条早雲は武蔵の古河公方を倒して関東を制覇し、孫の北条氏康が伊豆の堀越公方を倒した。",
+                dummyAnswers: [
+                    "越後守護代・長尾景虎は越後守護上杉氏と関東管領職を継承して上杉謙信と名乗り、甲斐の武田信玄と川中島の戦い（1553〜64）で激突した。",
+                    "今川氏親は『今川仮名目録』を制定し、その子・今川義元は駿河・遠江・三河を支配して東海第一の大名に発展した。",
+                    "尾張守護代家の支族出身の織田信秀は、本家や守護の斯波氏を圧倒して尾張に勢力を築いた。"
+                ],
+                explanation: "北条早雲（伊勢宗瑞）は伊豆の「堀越公方（足利茶々丸）」を倒して伊豆へ進出し、子の氏綱が武蔵へ、孫の氏康が下総の「古河公方」を倒して関東に大領国を築きました。"
+            },
+            {
+                category: "12. 近畿・中国・四国・九州の戦国大名 (No.27)",
+                question: "西日本の戦国大名に関する説明として、誤っているものはどれか？",
+                correctAnswer: "周防の大内義隆は家臣の陶晴賢を討伐したのち、安芸の国人・毛利元就をも滅ぼして中国地方を統一した。",
+                dummyAnswers: [
+                    "北近江の浅井長政（京極氏の家臣出身）は守護の京極氏を倒して自立し、南近江の六角氏は『六角氏式目』を制定した。",
+                    "越前の朝倉氏は『朝倉孝景条々』を定め、城下町の一乗谷に家臣団を集住させた。",
+                    "土佐の長宗我部元親は『長宗我部氏掟書』を制定した家柄で、土佐統一後に四国全土を一時平定した。"
+                ],
+                explanation: "中国地方の下剋上の順序は、守護の大内義隆が家臣の「陶晴賢（すえはるかた）」に倒され、その陶晴賢を安芸の国人出身の「毛利元就」が厳島の戦いで倒して中国地方の覇者となりました。"
+            },
+            {
+                category: "13. 戦国大名の家臣団編成と軍事組織 (No.27)",
+                question: "戦国大名の分国支配における家臣団編成と軍事組織に関する説明として、正しいものはどれか？",
+                correctAnswer: "国人・地侍を家臣団に編成して城下町に集住させ、大名―軍奉行―組（寄親・寄子制）を基礎とする軍事組織を整えた。",
+                dummyAnswers: [
+                    "荘園公領制を保護し、在京する守護大名のもとで守護代が国政を代行する体制を維持した。",
+                    "家臣団を農村の所領に分散居住させ、戦時のみ京都大番役として招集する鎌倉幕府と同じ体制をとった。",
+                    "寄親（よりおや）とは足軽や仲間のことであり、寄子（よりこ）とは一族衆や家老のことである。"
+                ],
+                explanation: "戦国大名は幕府権力から独立して分国内の一円支配を行い、国人・地侍を城下町に集住させました。軍事組織では、有力な上級家臣（寄親）に多数の下級武士（寄子）を預けて部隊（組）を編成する「寄親・寄子制」を採用しました。"
+            },
+            {
+                category: "14. 鉱山開発と精錬技術「灰吹法」 (No.27)",
+                question: "戦国大名の富国強兵策における鉱山開発に関する説明として、誤っているものはどれか？",
+                correctAnswer: "佐渡金山は武田氏が開発し、甲斐の黒川金山は上杉氏が開発して甲州金を鋳造した。",
+                dummyAnswers: [
+                    "朝鮮から伝わった新精錬技術である「灰吹法（はいふきほう）」が大森銀山（石見銀山）などに導入され、銀の生産量が飛躍的に増加した。",
+                    "大森銀山（石見銀山）は大内氏・尼子氏・毛利氏が争奪戦を繰り広げ、ほかにも但馬の生野銀山などが開発された。",
+                    "金山としては、上杉氏の佐渡金山、武田氏の甲斐黒川金山、今川氏の駿河金山などが開発された。"
+                ],
+                explanation: "佐渡金山を開発したのは越後の「上杉氏」、甲斐の黒川金山を開発して独自の貨幣（甲州金）を鋳造したのは「武田氏」です。また大森銀山に導入された精錬技術「灰吹法」は頻出用語です。"
+            },
+            {
+                category: "15. 分国経営（農業・城下町・商工業・交通） (No.27)",
+                question: "戦国大名が実施した分国経営の政策に関する説明として、誤っているものはどれか？",
+                correctAnswer: "既存の座の特権や関所をさらに強化・増設することで、城下町への商工業者の流入を制限した。",
+                dummyAnswers: [
+                    "治水工事や新田開発を推進し、武田信玄が釜無川に築いた「信玄堤（しんげんづつみ）」などが知られる。",
+                    "山城から交通の便がよい平山城・平城へ拠点を移し、城下町を建設して家臣団と商工業者を集住させた。",
+                    "自由な商業活動を認める楽市・楽座の政策や関所の撤廃を進めるとともに、領国内の宿駅・伝馬の制を整備した。"
+                ],
+                explanation: "戦国大名は城下町の経済を活性化させるため、中世的な既得権益である「座」の独占を否定する楽市・楽座や領国内の関所撤廃を進め、商工業者を積極的に誘致・保護しました。"
+            },
+            {
+                category: "16. 指出検地と貫高制 (No.27)",
+                question: "戦国大名の土地支配と税制である「指出検地」と「貫高制」に関する説明として、正しいものはどれか？",
+                correctAnswer: "家臣や寺社・名主らに土地の面積や年貢高を申告（指出）させて検地帳に登録し、年貢高を銭（貫文）で表示する貫高制によって軍役や夫役の賦課基準とした。",
+                dummyAnswers: [
+                    "大名が全国の田畑をすべて6尺3寸の竿で直接測量して石高（米の生産量）で表示し、兵農分離を完成させた。",
+                    "貫高制とは、年貢をすべて米で納めさせ、銭貨の使用を一切禁止する制度のことである。",
+                    "給人の知行地支配は完全に自由放任とされ、戦国大名が給地の裁判や年貢に介入することは禁止されていた。"
+                ],
+                explanation: "戦国大名はまだ丈量検地（実地測量）を全面実施する力はなく、家臣・寺社・名主らに自己申告させる「指出（さしだし）検地」を行い検地帳に登録しました。また年貢高を銭の額（貫文）で統一的に把握する「貫高制」により、家臣の軍役や農民の夫役の基準としました。"
+            },
+            {
+                category: "17. 分国法（家法）の内容と原則 (No.27)",
+                question: "戦国大名が家臣団統制と農民支配のために制定した成文法「分国法（家法）」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "所領の細分化を防ぐため分割相続を義務づけ、家臣同士の私闘については正当防衛を認めて一方のみを処罰した。",
+                dummyAnswers: [
+                    "鎌倉幕府の『御成敗式目』の影響を受けつつ、戦国大名独自の領国支配の原則を成文化したものである。",
+                    "家臣団統制のため、惣領による単独相続の強制、給地の自由売買・質入れの禁止、縁組の許可制などが定められた。",
+                    "私闘を禁じて大名の裁判権を確立するため、理非を問わず双方を処罰する「喧嘩両成敗（けんかりょうせいばい）」の原則が採用された。"
+                ],
+                explanation: "分国法では、所領の細分化による軍事力低下を防ぐため「単独相続」が強制され、私闘に対しては理非を問わず双方を罰する「喧嘩両成敗」が定められました。また農民支配では逃散の禁止・田畑の自由売却禁止・年貢納入の励行が規定されました。"
+            },
+            {
+                category: "18. 分国法と制定大名の組み合わせ (No.27)",
+                question: "次の戦国大名の分国法（または家訓）と制定者の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "『塵芥集（じんかいしゅう）』 ― 今川氏親",
+                dummyAnswers: [
+                    "『塵芥集（じんかいしゅう）』 ― 伊達稙宗（陸奥）",
+                    "『甲州法度之次第（信玄家法）』 ― 武田信玄（甲斐）",
+                    "『今川仮名目録』 ― 今川氏親（駿河）"
+                ],
+                explanation: "『塵芥集』は陸奥の戦国大名・伊達稙宗（だてたねむね）が1536年に制定した全171条におよぶ分国法です。今川氏親が1526年に制定したのは『今川仮名目録』です。"
+            },
+            {
+                category: "19. 分国法・家訓の一覧確認 (No.27)",
+                question: "次の分国法・家訓と地域の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "『相良氏法度（さがらしはっと）』 ― 越前",
+                dummyAnswers: [
+                    "『早雲寺殿廿一箇条』 ― 相模・伊豆（北条早雲の家訓）",
+                    "『朝倉孝景条々』 ― 越前（朝倉氏）",
+                    "『新加制式』 ― 阿波（三好氏）"
+                ],
+                explanation: "『相良氏法度』は肥後国（現在の熊本県南部・人吉）の戦国大名・相良氏が制定した分国法です。ほかにも下総の『結城氏新法度』、南近江の『六角氏式目』、土佐の『長宗我部氏掟書』などを確実に押さえましょう。"
+            },
+            {
+                category: "20. プリントNo.27 総合確認問題 (No.27)",
+                question: "室町時代の経済発展から戦国大名の登場に至る歴史的展開に関する記述として、最も適切なものはどれか？",
+                correctAnswer: "農業・手工業の発達と貨幣経済・都市の成長を背景に自治都市の町衆や惣村が力を蓄える一方、各地で下剋上を勝ち抜いた戦国大名が荘園制を否定して一円的な分国支配と分国法を確立した。",
+                dummyAnswers: [
+                    "室町時代には農業生産力や商品流通が衰退して物々交換に戻ったため、都市や座・問屋はすべて消滅した。",
+                    "戦国大名は室町将軍の任命権と荘園領主の年貢徴収権を全面的に尊重し、自らの領国内への軍事介入を将軍に委ねた。",
+                    "町衆とは農村で地頭に従って耕作を行う隷属民（下人・所従）の別称であり、城下町の建設を禁止された。"
+                ],
+                explanation: "室町時代は戦乱の時代であると同時に、三毛作や商品作物・特産品・座・問屋・明銭流通・自治都市などが大きく発展した時代であり、その経済力と郷村・国人層を基盤として戦国大名の分国支配が成立しました。"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-amber-50 hover:border-amber-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-amber-800 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-amber-800 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-amber-50', 'hover:border-amber-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：経済の発展と戦国大名 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！農業・特産品・座・貨幣・自治都市から、戦国大名の出自・分国支配（指出検地・貫高制・灰吹法）・分国法まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-800 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！室町時代の経済発展のキーワードや、戦国大名の領国支配・分国法がしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント27要点まとめ」ボタンから、特産品や座の本所、分国法と大名の組み合わせを再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.27をもう一度チェック！①農業・特産品、②座・貨幣・自治都市、③戦国大名の分国支配・分国法の3本柱で整理して再挑戦しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
